@@ -1,0 +1,247 @@
+/* I defined my colour palette using CSS variables so I can
+   reuse colours and update them in one place. */
+
+:root {
+  --background: #faf8f5;
+  --heading: #292525;
+  --text: #514b48;
+  --accent: #783747;
+  --white: #ffffff;
+  --border: #e5ddd6;
+}
+/* I removed the browser's default margin and set the
+   main colours and typography for the entire webpage. */
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+/* I used a contrasting background to make the introduction
+   stand out and padding to create space around the content. */
+
+.hero {
+  background-color: var(--accent);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 20px;
+}
+/* I chose a serif font for my name to create a more
+   elegant contrast with the rest of the webpage. */
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+/* I used a smaller, lighter heading to establish
+   a visual hierarchy between my name and job title. */
+
+.hero h2 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+/* I limited the paragraph width to improve readability
+   and centred it within the hero section. */
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+/* I limited the width of the main content to improve
+   readability and used auto margins to centre it. */
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 30px;
+}
+/* I added spacing and a subtle border to visually
+   separate each section of my CV. */
+
+section {
+  margin-bottom: 50px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+/* I used consistent typography and colours for section
+   headings to create a clear visual hierarchy. */
+
+section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+/* I limited the paragraph width to make longer sections
+   of text easier to read. */
+
+.about p {
+  max-width: 800px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+/* I used CSS Grid to display my three skill categories
+   in equal columns with consistent spacing. */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+/* I used white backgrounds and subtle borders to
+   distinguish each skill category from the page. */
+
+.skill-category {
+  background-color: var(--white);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+/* I used the accent colour to make each skill
+   category heading easy to identify. */
+
+.skill-category h3 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+/* I adjusted the list spacing to keep the bullet
+   points aligned neatly within each card. */
+
+.skill-category ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* I added spacing between individual skills to
+   make the lists easier to read. */
+
+.skill-category li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+/* I grouped these selectors because both sections
+   use the same layout and spacing. */
+
+.experience article,
+.education article {
+  border-left: 3px solid var(--accent);
+  padding-left: 25px;
+  margin-bottom: 35px;
+}
+/* I used consistent heading styles for job titles
+   and qualifications to maintain visual hierarchy. */
+
+.experience h3,
+.education h3 {
+  font-size: 1.3rem;
+  color: var(--heading);
+  margin-bottom: 5px;
+}
+/* I used the accent colour to distinguish employers
+   and educational institutions from the main headings. */
+
+.experience h4,
+.education h4 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin: 5px 0;
+}
+
+/* I used a shared class to style all employment
+   and education dates consistently. */
+
+.date {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text);
+  margin-top: 5px;
+}
+
+/* Contact footer
+   The .contact selector matches the class on my footer in index.html.
+   I reused the charcoal heading colour as a background for the white text. */
+
+.contact {
+  background-color: var(--heading);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 20px; /* 50px above and below, 20px on each side. */
+}
+
+/* My section h2 rule only applies inside a section. The footer sits
+   outside those sections, so I gave its heading the same serif font. */
+
+.contact h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+/* The links need their own colour because browsers usually give links
+   a default colour. The underline makes both links clear before hovering. */
+
+.contact a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px; /* Moves the underline further below the text. */
+}
+
+/* My Bootstrap shopping task used :hover on a button. Here I use it
+   to change just the footer links when the pointer moves over them. */
+
+.contact a:hover {
+  color: var(--border);
+}
+/* I used a media query to adjust the layout for
+   tablets and mobile devices with smaller screens. */
+
+@media (max-width: 768px) {
+
+  /* I reduced the padding and font sizes to make
+     the introduction fit comfortably on smaller screens. */
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero h2 {
+    font-size: 1.1rem;
+  }
+
+  /* I reduced the spacing to make better use
+     of the available screen width. */
+
+  main {
+    padding: 30px 20px;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+
+  /* I changed the grid to one column so the skill
+     categories stack vertically on smaller screens. */
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
